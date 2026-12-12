@@ -18,18 +18,30 @@
 
 ## 三、技术栈
 
-原生 HTML5 + CSS3 + JavaScript（暂定，以小组讨论结果为准）
+前端：原生 HTML5 + CSS3 + JavaScript（暂定，以小组讨论结果为准）
+后端：Python Flask
 
 ## 四、项目结构
 
-（开发启动后补充）
+```
+Campus-Activity-Platform/
+├── public/                     # 前端
+│
+├── app/                        # 后端（Flask）
+│
+├── docs/                       # 项目文档
+│
+├── Tech_report/                # 技术报告
+│
+└── powerpoint/                 # 答辩 PPT
+```
 
 ## 五、团队成员
 
-- 张嘉涵（@zjh1234520-aug）—— 后端工程师
+- 张嘉涵（@zjh1234520-aug）—— 前端工程师
 - 廖淑芬（@EvaLsf2026）—— 工程文档与技术报告编写
-- 陈慧琳（C-1026）—— PPT 制作
-- 黄埔魏（github.com/Tydecent）—— 后端工程师
+- 陈慧琳（@C-1026）—— PPT 制作
+- 黄浦巍（@Tydecent）—— 后端工程师
 - 黄梓杰 —— 产品经理
 
 ## 六、开发状态

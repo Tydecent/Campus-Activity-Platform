@@ -23,7 +23,18 @@
 
 ## 四、项目结构
 
-（开发启动后补充）
+```
+Campus-Activity-Platform/
+├── public/                     # 前端
+│
+├── app/                        # 后端（Flask）
+│
+├── docs/                       # 项目文档
+│
+├── Tech_report/                # 技术报告
+│
+└── powerpoint/                 # 答辩 PPT
+```
 
 ## 五、团队成员
 

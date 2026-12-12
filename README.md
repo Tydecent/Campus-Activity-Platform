@@ -18,7 +18,8 @@
 
 ## 三、技术栈
 
-原生 HTML5 + CSS3 + JavaScript（暂定，以小组讨论结果为准）
+前端：原生 HTML5 + CSS3 + JavaScript（暂定，以小组讨论结果为准）
+后端：Python Flask
 
 ## 四、项目结构
 

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校园活动平台 · 登录 / 注册</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+
+  <main class="main">
+    <div class="container">
+      <div class="form-card auth-card">
+        <div class="tabs" role="tablist">
+          <button type="button" class="tab-btn" data-tab="login" role="tab">登录</button>
+          <button type="button" class="tab-btn" data-tab="register" role="tab">注册</button>
+        </div>
+
+        <!-- 登录 -->
+        <form id="login-form" novalidate>
+          <div class="form-group">
+            <label class="form-label" for="login-email">邮箱<span class="req">*</span></label>
+            <input class="input" type="email" id="login-email" name="email" placeholder="you@campus.edu" autocomplete="username">
+            <div class="form-error" data-error="login-email"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="login-password">密码<span class="req">*</span></label>
+            <input class="input" type="password" id="login-password" name="password" placeholder="请输入密码" autocomplete="current-password">
+            <div class="form-error" data-error="login-password"></div>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="login-submit">登录</button>
+        </form>
+
+        <!-- 注册 -->
+        <form id="register-form" novalidate hidden>
+          <div class="form-group">
+            <label class="form-label" for="reg-name">姓名<span class="req">*</span></label>
+            <input class="input" type="text" id="reg-name" name="name" placeholder="请输入真实姓名" maxlength="20" autocomplete="name">
+            <div class="form-error" data-error="reg-name"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-studentid">学号<span class="req">*</span></label>
+            <input class="input" type="text" id="reg-studentid" name="studentId" placeholder="请输入学号" maxlength="30">
+            <div class="form-error" data-error="reg-studentid"></div>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="reg-email">邮箱<span class="req">*</span></label>
+            <input class="input" type="email" id="reg-email" name="email" placeholder="you@campus.edu" autocomplete="email">
+            <div class="form-error" data-error="reg-email"></div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label" for="reg-password">密码<span class="req">*</span></label>
+              <input class="input" type="password" id="reg-password" name="password" placeholder="至少 8 位" autocomplete="new-password">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="reg-password2">确认密码<span class="req">*</span></label>
+              <input class="input" type="password" id="reg-password2" name="password2" placeholder="再次输入密码" autocomplete="new-password">
+            </div>
+          </div>
+          <div class="form-error" data-error="reg-password" style="margin-top:-8px"></div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="reg-submit">注册并登录</button>
+        </form>
+
+        <div class="divider">演示账号（无后端时可直接使用）</div>
+        <div class="alert alert-info" style="margin-bottom:0;display:block">
+          <div>学生：student@campus.edu / 12345678</div>
+          <div>组织者：organizer@campus.edu / 12345678</div>
+          <div>管理员：admin@campus.edu / 12345678</div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/auth.js"></script>
+</body>
+</html>

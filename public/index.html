@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校园活动平台 · 活动列表</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+
+  <main class="main">
+    <div class="container">
+      <div class="page-head">
+        <h1 class="page-title">校园活动</h1>
+        <p class="page-sub">发现正在报名的讲座、文体、志愿与社团活动，一键完成报名。</p>
+      </div>
+
+      <section class="filter-bar" aria-label="筛选条件">
+        <div class="search-box">
+          <input type="search" id="search-input" placeholder="搜索活动标题关键字…" autocomplete="off" aria-label="按标题搜索">
+          <span class="search-icon" aria-hidden="true">🔍</span>
+        </div>
+        <div class="type-chips" id="type-chips" role="group" aria-label="按类型筛选"></div>
+        <select class="sort-select" id="sort-select" aria-label="排序方式">
+          <option value="asc">时间：最近开始优先</option>
+          <option value="desc">时间：最晚开始优先</option>
+        </select>
+      </section>
+
+      <p class="result-info" id="result-info"></p>
+
+      <div id="activity-list" aria-live="polite"></div>
+
+      <nav class="pagination" id="pagination" aria-label="分页"></nav>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/index.js"></script>
+</body>
+</html>

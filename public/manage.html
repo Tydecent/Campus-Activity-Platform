@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>校园活动平台 · 活动管理</title>
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="site-nav"></div>
+
+  <main class="main">
+    <div class="container">
+      <div class="page-head">
+        <h1 class="page-title" id="manage-title">活动管理</h1>
+        <p class="page-sub" id="manage-sub">发布活动、查看报名名单与导出名单。</p>
+      </div>
+
+      <!-- 无权限提示 -->
+      <div id="manage-denied" hidden></div>
+
+      <!-- 工作区 -->
+      <div id="manage-workspace" hidden>
+        <div class="tabs" id="manage-tabs" role="tablist"></div>
+
+        <!-- 我的活动 -->
+        <section id="panel-mine" class="manage-panel">
+          <div class="section-head">
+            <h2>我发布的活动</h2>
+            <button type="button" class="btn btn-primary btn-sm" id="btn-new-activity">＋ 发布新活动</button>
+          </div>
+          <div id="mine-list"></div>
+        </section>
+
+        <!-- 发布 / 编辑表单 -->
+        <section id="panel-form" class="manage-panel" hidden>
+          <form class="form-card" id="activity-form" novalidate>
+            <div class="section-head" style="margin-bottom:18px">
+              <h2 id="form-title">发布新活动</h2>
+              <button type="button" class="btn btn-ghost btn-sm" id="btn-form-cancel">返回列表</button>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="f-title">活动标题<span class="req">*</span></label>
+              <input class="input" type="text" id="f-title" maxlength="60" placeholder="例如：人工智能与就业趋势讲座">
+              <div class="form-error" data-error="f-title"></div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="f-type">活动类型<span class="req">*</span></label>
+                <select class="select" id="f-type"></select>
+                <div class="form-error" data-error="f-type"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-place">活动地点<span class="req">*</span></label>
+                <input class="input" type="text" id="f-place" placeholder="例如：图书馆报告厅">
+                <div class="form-error" data-error="f-place"></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="f-start">开始时间<span class="req">*</span></label>
+                <input class="input" type="datetime-local" id="f-start">
+                <div class="form-error" data-error="f-start"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-end">结束时间<span class="req">*</span></label>
+                <input class="input" type="datetime-local" id="f-end">
+                <div class="form-error" data-error="f-end"></div>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="f-capacity">活动名额<span class="req">*</span></label>
+                <input class="input" type="number" id="f-capacity" min="1" step="1" placeholder="正整数，例如 50">
+                <div class="form-error" data-error="f-capacity"></div>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="f-deadline">报名截止时间<span class="req">*</span></label>
+                <input class="input" type="datetime-local" id="f-deadline">
+                <div class="form-hint">需早于活动开始时间</div>
+                <div class="form-error" data-error="f-deadline"></div>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="f-desc">活动简介<span class="req">*</span></label>
+              <textarea class="textarea" id="f-desc" maxlength="2000" placeholder="介绍活动内容、流程与注意事项…"></textarea>
+              <div class="form-error" data-error="f-desc"></div>
+            </div>
+
+            <div class="form-actions">
+              <button type="button" class="btn btn-ghost" id="btn-form-reset">清空</button>
+              <button type="submit" class="btn btn-primary" id="btn-form-submit">提交审核</button>
+            </div>
+          </form>
+        </section>
+
+        <!-- 报名名单 -->
+        <section id="panel-roster" class="manage-panel" hidden>
+          <div class="section-head">
+            <h2 id="roster-title">报名名单</h2>
+            <div style="display:flex;gap:8px;flex-wrap:wrap">
+              <select class="sort-select" id="roster-select" aria-label="选择活动"></select>
+              <button type="button" class="btn btn-soft btn-sm" id="btn-export-csv">导出 CSV</button>
+            </div>
+          </div>
+          <div id="roster-body"></div>
+        </section>
+
+        <!-- 待审核（管理员） -->
+        <section id="panel-review" class="manage-panel" hidden>
+          <div class="section-head">
+            <h2>待审核活动</h2>
+          </div>
+          <div id="review-list"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <div id="site-footer"></div>
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
+
+  <script src="assets/js/utils.js"></script>
+  <script src="assets/js/store.js"></script>
+  <script src="assets/js/api.js"></script>
+  <script src="assets/js/ui.js"></script>
+  <script src="assets/js/manage.js"></script>
+</body>
+</html>

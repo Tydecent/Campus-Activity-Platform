@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
  * 校园活动平台 · 活动列表页
  * 需求 FR-02：卡片式列表、按类型筛选、按时间排序、标题关键字搜索、
  * 分页每页 12 条
@@ -8,7 +8,7 @@
 
   var U = window.Utils;
   var Api = window.Api;
-  var TYPES = window.CapStore.TYPES;
+  var TYPES = window.CapConstants.TYPES;
 
   var state = {
     type: '',

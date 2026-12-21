@@ -25,7 +25,7 @@ MAX_CAPACITY = 100000
 
 
 def validate_activity_payload(payload: dict) -> dict:
-    """与 store.js validateActivityPayload 保持一致的字段校验。"""
+    """活动字段校验（对应 FR-06）。"""
     title = str(payload.get("title") or "").strip()
     place = str(payload.get("place") or "").strip()
     description = str(payload.get("description") or "").strip()

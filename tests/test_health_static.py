@@ -30,7 +30,7 @@ def test_health_envelope_without_auth(client):
         "/my.html",
         "/manage.html",
         "/assets/js/api.js",
-        "/assets/js/store.js",
+        "/assets/js/constants.js",
         "/assets/css/style.css",
     ],
 )

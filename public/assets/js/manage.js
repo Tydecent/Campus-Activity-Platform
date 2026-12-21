@@ -9,9 +9,9 @@
 
   var U = window.Utils;
   var Api = window.Api;
-  var TYPES = window.CapStore.TYPES;
-  var STATUS_LABEL = window.CapStore.STATUS_LABEL;
-  var REG_LABEL = window.CapStore.REG_STATUS_LABEL;
+  var TYPES = window.CapConstants.TYPES;
+  var STATUS_LABEL = window.CapConstants.STATUS_LABEL;
+  var REG_LABEL = window.CapConstants.REG_STATUS_LABEL;
 
   var user = null;
   var tabs = [];               // 当前可用 tab：mine | roster | review

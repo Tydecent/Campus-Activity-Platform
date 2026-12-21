@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
  * 校园活动平台 · 公共 UI（导航栏、页脚、会话状态）
  * 依赖 utils.js / api.js
  * ============================================================ */
@@ -24,7 +24,7 @@
   }
 
   function roleBadge(user) {
-    var label = global.CapStore && global.CapStore.ROLE_LABEL ? global.CapStore.ROLE_LABEL[user.role] : user.role;
+    var label = global.CapConstants && global.CapConstants.ROLE_LABEL ? global.CapConstants.ROLE_LABEL[user.role] : user.role;
     return '<span class="role-badge role-' + U.escapeHtml(user.role) + '">' + U.escapeHtml(label) + '</span>';
   }
 

@@ -1,6 +1,6 @@
 # 校园活动平台 · 接口文档
 
-> 本文档依据 `public/assets/js/api.js`（前端实际调用的路由与参数）、`public/assets/js/store.js`（本地模拟后端的字段、校验与状态语义）以及 `docs/REQUIREMENTS.md` 第八、九节整理，是后端（Flask）实现与前后端联调的接口契约。
+> 本文档依据 `public/assets/js/api.js`（前端实际调用的路由与参数）以及 `docs/REQUIREMENTS.md` 第八、九节整理，是后端（Flask）实现与前后端联调的接口契约。
 > 覆盖范围：`public/` 页面（index / activity / auth / my / manage）所需的全部后端接口。
 
 ## 一、文档信息
@@ -10,7 +10,7 @@
 | 文档名称 | 校园活动平台接口文档 |
 | 版本 | v1.0 |
 | 编写日期 | 2026-12-16 |
-| 依据 | `docs/REQUIREMENTS.md` v0.2.2、`public/assets/js/api.js`、`public/assets/js/store.js` |
+| 依据 | `docs/REQUIREMENTS.md` v0.2.2、`public/assets/js/api.js` |
 | 对应前端 | `public/`（原生 HTML/CSS/JS，无框架） |
 | 对应后端 | Python Flask（RESTful，开发阶段 SQLite） |
 
@@ -68,9 +68,9 @@
 - 需登录接口在会话无效时返回 `401`，`message` 为 `"请先登录"`。
 - 权限三角色：`student`（学生）、`organizer`（组织者）、`admin`（管理员），见需求第三节。
 
-### 2.5 后端探测（前端行为说明）
+### 2.5 后端健康检查
 
-前端首次发起业务请求前会 `GET /api/health` 探测后端：可用则走真实接口；不可用（非 2xx、`code` 非 0/200、或响应不含 `ok: true`）则自动降级到 `localStorage` 本地模拟（`CapStore`），纯静态也能演示。后端实现时应保证该接口稳定可用：
+`GET /api/health` 供部署与运维探活（前端不再据此降级到本地模拟，接口一律走真实后端）。后端实现时应保证该接口稳定可用：
 
 ```json
 { "code": 0, "message": "ok", "data": { "ok": true } }
@@ -429,7 +429,7 @@
 | deadline | string | 是 | 须早于 `startTime` |
 | capacity | int | 是 | 正整数，≤ 100000 |
 
-**校验规则**（对应 FR-06，与 `store.js` 的 `validateActivityPayload` 一致）：必填项完整、开始时间晚于当前时间、结束时间晚于开始时间、报名截止早于活动开始、名额为正整数。
+**校验规则**（对应 FR-06）：必填项完整、开始时间晚于当前时间、结束时间晚于开始时间、报名截止早于活动开始、名额为正整数。
 
 **响应 `data`**：
 
@@ -709,4 +709,3 @@
 4. **候补递补时机**：取消正式报名时自动递补（`DELETE /api/registrations/{id}` 的 `promoted` 字段）；组织者可手动递补（`promote`）。本期无站内通知（需求第十一节），递补结果仅通过接口返回告知。
 5. **CSV 导出**：前端从报名名单数据本地生成（带 BOM 的 UTF-8 CSV），后端无需提供导出接口。
 6. **安全要求**（需求第六节）：密码加盐哈希；写操作校验登录态与归属；所有输入服务端二次校验；错误信息为中文且不暴露堆栈。
-7. **本地模拟后端**：`public/assets/js/store.js`（`CapStore`）实现了与本文档一致的语义，联调时可作为期望行为参照；`CapStore.reset()` 可重置演示数据。

@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
  * 校园活动平台 · 活动详情页
  * 需求 FR-03 活动详情：全部字段与简介、剩余名额、报名截止倒计时、
  * 底部固定操作区（报名 / 取消报名 / 已满 / 已结束）
@@ -9,9 +9,9 @@
 
   var U = window.Utils;
   var Api = window.Api;
-  var TYPES = window.CapStore.TYPES;
-  var STATUS_LABEL = window.CapStore.STATUS_LABEL;
-  var REG_LABEL = window.CapStore.REG_STATUS_LABEL;
+  var TYPES = window.CapConstants.TYPES;
+  var STATUS_LABEL = window.CapConstants.STATUS_LABEL;
+  var REG_LABEL = window.CapConstants.REG_STATUS_LABEL;
 
   var activityId = U.query('id');
   var root = document.getElementById('detail-root');

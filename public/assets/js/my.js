@@ -1,4 +1,4 @@
-/* ============================================================
+﻿/* ============================================================
  * 校园活动平台 · 我的报名
  * 需求 FR-05：区分即将开始、已结束、已取消；支持一键取消
  * ============================================================ */
@@ -7,7 +7,7 @@
 
   var U = window.Utils;
   var Api = window.Api;
-  var REG_LABEL = window.CapStore.REG_STATUS_LABEL;
+  var REG_LABEL = window.CapConstants.REG_STATUS_LABEL;
 
   var listHost = document.getElementById('my-list');
   var statsHost = document.getElementById('my-stats');
@@ -82,7 +82,7 @@
   }
 
   function typeLabel(v) {
-    var types = window.CapStore.TYPES;
+    var types = window.CapConstants.TYPES;
     for (var i = 0; i < types.length; i++) if (types[i].value === v) return types[i].icon + ' ' + types[i].label;
     return v;
   }

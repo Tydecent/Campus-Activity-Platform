@@ -1,4 +1,4 @@
-"""演示种子数据：与 public/assets/js/store.js 的 seed() 保持一致。"""
+"""初始化种子数据：数据库为空时写入演示用活动与账号。"""
 from datetime import timedelta
 
 from werkzeug.security import generate_password_hash

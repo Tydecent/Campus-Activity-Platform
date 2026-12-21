@@ -82,7 +82,7 @@ def js_parse_int(value):
 
 
 def next_id(model, prefix: str) -> str:
-    """与 store.js nextId 一致：取现有 id 末尾最大数字 + 1。"""
+    """取现有 id 末尾最大数字 + 1 生成新 id。"""
     max_n = 0
     for (item_id,) in db.session.query(model.id).all():
         m = re.search(r"(\d+)$", item_id or "")
@@ -146,7 +146,7 @@ class Registration(db.Model):
 
 
 def effective_status(activity: Activity, now: datetime | None = None) -> str:
-    """按当前时间计算生效状态（与 store.js effectiveStatus 一致）。"""
+    """按当前时间计算生效状态（到达结束时间自动归档为 ended）。"""
     st = activity.status
     if st in ("draft", "pending", "offline"):
         return st
